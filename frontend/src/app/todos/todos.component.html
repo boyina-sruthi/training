@@ -1,0 +1,21 @@
+<div>
+  <input [(ngModel)]="newTitle" placeholder="New todo" />
+  <button class="btn btn-green" (click)="add()">Add</button>
+</div>
+
+<div *ngFor="let todo of todos()">
+  <div *ngIf="editingId !== todo._id; else editMode">
+    <input type="checkbox" [checked]="todo.completed" (change)="toggle(todo)" />
+    {{ todo.title }}
+    <small>Created: {{ todo.createdAt | date:'short' }}</small>
+    <small>Updated: {{ todo.updatedAt | date:'short' }}</small>
+    <button class="btn btn-blue" (click)="startEdit(todo)">Update</button>
+    <button class="btn btn-red" (click)="remove(todo._id)">Delete</button>
+  </div>
+
+  <ng-template #editMode>
+    <input [(ngModel)]="editingTitle" />
+    <button class="btn btn-green" (click)="saveEdit(todo)">Save</button>
+    <button class="btn btn-grey" (click)="cancelEdit()">Cancel</button>
+  </ng-template>
+</div>
